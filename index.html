@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내 주위 곳곳 역사관광지</title>
+    
+    <script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=4bd2ac501e95e7bc54cf1dfe0ee7563f&libraries=services"></script>
+    
+    <style>
+        /* 전통 테마 칼라 정의 */
+        :root {
+            --bg-hanji: #f6f2eb;      /* 은은한 한지 색상 (배경) */
+            --color-giwa: #2c3338;     /* 고풍스러운 기와색 (메인 포인트) */
+            --color-dancheong: #8c2d19;/* 단청의 붉은 빛 (강조색) */
+            --color-gold: #d4af37;     /* 전통 금빛 (포인트 요소) */
+            --border-line: #dfd7ca;    /* 부드러운 전통 창틀 느낌의 선 */
+        }
+
+        /* 기본 스타일 초기화 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body, html {
+            width: 100%;
+            height: 100%;
+            font-family: 'Malgun Gothic', dotum, sans-serif;
+            background-color: var(--bg-hanji);
+        }
+
+        /* 화면을 왼쪽과 오른쪽으로 2분할하는 컨테이너 */
+        .container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        /* 왼쪽 사이드바 (전통 한옥 문짝 느낌의 디자인) */
+        .sidebar {
+            width: 350px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid var(--color-giwa);
+            background-color: var(--bg-hanji);
+            z-index: 10;
+            box-shadow: 3px 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* 서비스 타이틀 표시 영역 */
+        .service-title-bar {
+            padding: 20px 15px 5px 15px;
+            background-color: var(--bg-hanji);
+            text-align: center;
+        }
+        .service-title-bar h1 {
+            font-size: 20px;
+            color: var(--color-dancheong);
+            font-weight: bold;
+            border-bottom: 2px dashed var(--color-giwa);
+            padding-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        /* 검색창 영역 */
+        .search-box {
+            padding: 15px;
+            background-color: var(--bg-hanji);
+            border-bottom: 2px solid var(--border-line);
+        }
+        .search-box form {
+            display: flex;
+            gap: 5px;
+        }
+        .search-box input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid var(--border-line);
+            background-color: #ffffff;
+            border-radius: 2px;
+            font-size: 14px;
+            color: #333;
+        }
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--color-dancheong);
+        }
+        .search-box button {
+            padding: 10px 18px;
+            background-color: var(--color-giwa);
+            color: #ffffff;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            font
